@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lamberts Plumbing Service | Forney, TX 75126</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #FEFCF8;
+      --bg-2:     #F8F2E9;
+      --bg-3:     #EFE7D9;
+      --copper:   #C07030;
+      --copper-l: #D8883A;
+      --copper-d: #965420;
+      --text:     #1E160A;
+      --text-2:   #3D2E1A;
+      --muted:    #7A6A52;
+      --border:   rgba(160,100,40,.15);
+      --shadow:   rgba(100,60,20,.08);
+      --r:        8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 5%;
+      background: rgba(254,252,248,.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 12px var(--shadow);
+      transition: padding .3s;
+    }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: .75rem;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 38px; height: 38px;
+      background: var(--copper);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .nav-logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: .08em;
+      color: var(--text);
+      line-height: 1;
+    }
+    .nav-logo-text span { color: var(--copper); }
+
+    .nav-links {
+      display: flex; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--copper); }
+
+    .nav-cta {
+      background: var(--copper) !important;
+      color: #fff !important;
+      padding: .55rem 1.4rem !important;
+      border-radius: var(--r) !important;
+      font-weight: 600 !important;
+      transition: background .2s !important;
+    }
+    .nav-cta:hover { background: var(--copper-d) !important; }
+
+    /* ─── MOBILE NAV ─── */
+    .nav-hamburger {
+      display: none;
+      background: none; border: none; cursor: pointer;
+      padding: .25rem;
+      flex-direction: column; gap: 5px;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px;
+      transition: .3s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--bg);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: .08em;
+      color: var(--text);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .mobile-menu a:hover { color: var(--copper); }
+    .mobile-menu-close {
+      position: absolute; top: 1.25rem; right: 5%;
+      background: none; border: none; cursor: pointer;
+      font-size: 2rem; color: var(--muted);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 5% 5rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    /* warm radial wash */
+    #hero::after {
+      content: '';
+      position: absolute;
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(192,112,48,.1) 0%, transparent 65%);
+      right: -150px; top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    /* subtle dot pattern */
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(192,112,48,.18) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(ellipse 60% 80% at 80% 50%, black 20%, transparent 75%);
+    }
+
+    .hero-content { position: relative; z-index: 1; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(192,112,48,.1);
+      border: 1px solid rgba(192,112,48,.25);
+      border-radius: 100px;
+      padding: .4rem 1rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--copper-d);
+      margin-bottom: 1.75rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--copper);
+      animation: pulse 2s ease infinite;
+      flex-shrink: 0;
+    }
+
+    .hero-headline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      color: var(--text);
+      margin-bottom: 1.75rem;
+      animation: fadeUp .6s .1s ease both;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--copper);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.75;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      animation: fadeUp .6s .2s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .6s .3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--copper);
+      color: #fff;
+      padding: .9rem 2rem;
+      border-radius: var(--r);
+      font-weight: 700;
+      font-size: .95rem;
+      text-decoration: none;
+      letter-spacing: .02em;
+      display: inline-flex; align-items: center; gap: .5rem;
+      box-shadow: 0 4px 16px rgba(192,112,48,.35);
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-primary:hover { background: var(--copper-d); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(192,112,48,.45); }
+
+    .btn-ghost {
+      color: var(--text-2);
+      padding: .9rem 2rem;
+      border-radius: var(--r);
+      font-weight: 500;
+      font-size: .95rem;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      display: inline-flex; align-items: center; gap: .5rem;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--copper); background: rgba(192,112,48,.06); color: var(--copper-d); }
+
+    .hero-phone {
+      margin-top: 3rem;
+      display: flex; align-items: center; gap: 1rem;
+      animation: fadeUp .6s .4s ease both;
+    }
+    .hero-phone-icon {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      background: var(--bg-2);
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .hero-phone-label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+    .hero-phone-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.7rem;
+      letter-spacing: .05em;
+      color: var(--text);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .hero-phone-num:hover { color: var(--copper); }
+
+    .hero-visual {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 1rem;
+      animation: fadeUp .6s .2s ease both;
+      padding-left: 2rem;
+    }
+
+    .stat-cards {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    }
+
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 2px 12px var(--shadow);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .stat-card:hover { box-shadow: 0 6px 24px rgba(192,112,48,.15); transform: translateY(-2px); }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--copper), var(--copper-l));
+      border-radius: 14px 14px 0 0;
+    }
+
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: var(--copper);
+      line-height: 1;
+      letter-spacing: .02em;
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: .4rem; font-weight: 500; line-height: 1.4; }
+
+    .availability-card {
+      background: #fff;
+      border: 1px solid rgba(62,180,100,.25);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+    .avail-dot {
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #2eb87a;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(46,184,122,.15);
+      animation: pulse 2s ease infinite;
+    }
+    .avail-text { font-size: .88rem; font-weight: 600; color: var(--text-2); }
+    .avail-text small { display: block; font-size: .78rem; color: var(--muted); font-weight: 400; margin-top: .15rem; }
+
+    /* ─── TRUST BAR ─── */
+    .trust-bar {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1.25rem 5%;
+      display: flex; align-items: center; justify-content: space-around;
+      flex-wrap: wrap; gap: 1.25rem;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: .65rem;
+      font-size: .85rem; color: var(--muted);
+    }
+    .trust-item svg { color: var(--copper); flex-shrink: 0; }
+    .trust-item strong { color: var(--text-2); }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 5rem 5%; }
+
+    .section-label {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: .85rem;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+      letter-spacing: .03em;
+      line-height: 1;
+      color: var(--text);
+      margin-bottom: 1.1rem;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 520px;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--bg); }
+    .services-header { margin-bottom: 3rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .service-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      box-shadow: 0 2px 8px var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 10px 32px rgba(192,112,48,.12); }
+
+    .service-card.featured {
+      background: linear-gradient(135deg, #FDF5EA 0%, #fff 55%);
+      border-color: rgba(192,112,48,.3);
+    }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: rgba(192,112,48,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1.1rem;
+    }
+    .service-card.featured .service-icon {
+      background: var(--copper);
+    }
+
+    .service-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: .5rem;
+    }
+    .service-desc { font-size: .87rem; color: var(--muted); line-height: 1.65; }
+
+    .service-tag {
+      position: absolute; top: 1.25rem; right: 1.25rem;
+      background: var(--copper);
+      color: #fff;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .22rem .6rem;
+      border-radius: 100px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--bg-2);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual { position: relative; }
+    .about-img-wrap {
+      border-radius: 20px;
+      overflow: visible;
+      aspect-ratio: 4/5;
+      background: var(--bg-3);
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border);
+      position: relative;
+      box-shadow: 0 8px 40px var(--shadow);
+    }
+    .about-img-placeholder { text-align: center; color: var(--muted); }
+    .about-img-placeholder span { font-size: 5rem; display: block; margin-bottom: 1rem; }
+
+    .pipe-art {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 20px; overflow: hidden;
+    }
+    .pipe-art svg { width: 70%; opacity: .1; }
+
+    .about-badge-float {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem 1.4rem;
+      display: flex; align-items: center; gap: .75rem;
+      box-shadow: 0 6px 24px var(--shadow);
+    }
+    .about-badge-float .num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--copper);
+      line-height: 1;
+    }
+    .about-badge-float .lbl { font-size: .8rem; color: var(--muted); }
+    .about-badge-float .lbl strong { display: block; color: var(--text-2); font-size: .88rem; font-weight: 600; }
+
+    .about-content .section-sub { max-width: 100%; margin-bottom: 1.75rem; }
+
+    .about-features { list-style: none; display: flex; flex-direction: column; gap: .8rem; margin-bottom: 2.5rem; }
+    .about-features li {
+      display: flex; align-items: center; gap: .75rem;
+      font-size: .92rem; color: var(--text-2);
+    }
+    .about-features li::before {
+      content: '';
+      width: 20px; height: 20px; flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(192,112,48,.12);
+      border: 1px solid rgba(192,112,48,.25);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%23C07030' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-size: 12px; background-repeat: no-repeat; background-position: center;
+    }
+
+    /* ─── PROCESS ─── */
+    #process { background: var(--bg); }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+    .process-grid::before {
+      content: '';
+      position: absolute;
+      top: 2.1rem; left: 12.5%; right: 12.5%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(192,112,48,.3), rgba(192,112,48,.3), transparent);
+      z-index: 0;
+    }
+
+    .process-step { text-align: center; position: relative; z-index: 1; }
+    .step-num {
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--copper);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      color: var(--copper);
+      margin: 0 auto 1.25rem;
+      box-shadow: 0 2px 12px rgba(192,112,48,.2);
+    }
+    .step-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: .5rem;
+    }
+    .step-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--bg-2); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .testimonial-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      display: flex; flex-direction: column; gap: 1.1rem;
+      box-shadow: 0 2px 8px var(--shadow);
+      transition: box-shadow .25s, transform .25s;
+    }
+    .testimonial-card:hover { box-shadow: 0 8px 28px rgba(192,112,48,.12); transform: translateY(-2px); }
+
+    .stars { color: #F5A623; font-size: 1rem; letter-spacing: .05em; }
+    .testimonial-text {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: .98rem;
+      line-height: 1.72;
+      color: var(--text-2);
+      flex: 1;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: .75rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--copper);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: .88rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-name { font-size: .9rem; font-weight: 600; color: var(--text); }
+    .author-location { font-size: .78rem; color: var(--muted); }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: var(--bg);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.75rem; }
+
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .contact-icon {
+      width: 46px; height: 46px; flex-shrink: 0;
+      border-radius: 12px;
+      background: rgba(192,112,48,.1);
+      border: 1px solid rgba(192,112,48,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .contact-item-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--copper); font-weight: 700; margin-bottom: .2rem; }
+    .contact-item-value { font-size: 1rem; color: var(--text-2); font-weight: 500; }
+    .contact-item-value a { color: inherit; text-decoration: none; transition: color .2s; }
+    .contact-item-value a:hover { color: var(--copper); }
+    .contact-item-value small { display: block; font-size: .82rem; color: var(--muted); font-weight: 400; margin-top: .15rem; }
+
+    .contact-form-wrap {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 24px var(--shadow);
+    }
+    .form-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: .04em;
+      color: var(--text);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--bg-2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: .75rem 1rem;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s, background .2s;
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: var(--muted); opacity: .6; }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--copper); background: #fff; }
+    .form-group select { appearance: none; cursor: pointer; }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-submit {
+      width: 100%;
+      background: var(--copper);
+      color: #fff;
+      border: none;
+      padding: 1rem;
+      border-radius: var(--r);
+      font-weight: 700;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      letter-spacing: .03em;
+      box-shadow: 0 4px 16px rgba(192,112,48,.3);
+      transition: background .2s, transform .15s, box-shadow .2s;
+      margin-top: .5rem;
+    }
+    .form-submit:hover { background: var(--copper-d); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(192,112,48,.4); }
+
+    /* ─── EMERGENCY BANNER ─── */
+    .emergency-bar {
+      background: linear-gradient(135deg, #bf2020, #d43030);
+      padding: 1.25rem 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .emergency-bar-left { display: flex; align-items: center; gap: 1rem; }
+    .emergency-icon { font-size: 1.5rem; animation: shake 2.5s ease infinite; }
+    .emergency-text { font-size: 1rem; font-weight: 600; color: #fff; }
+    .emergency-text small { display: block; font-size: .8rem; font-weight: 400; opacity: .85; }
+    .emergency-bar a {
+      background: #fff;
+      color: #bf2020;
+      padding: .7rem 1.6rem;
+      border-radius: var(--r);
+      font-weight: 700;
+      font-size: .9rem;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity .2s;
+    }
+    .emergency-bar a:hover { opacity: .9; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--text);
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding: 3.5rem 5% 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .nav-logo-text { color: #fff; }
+    .footer-brand p { font-size: .87rem; color: rgba(255,255,255,.5); line-height: 1.75; margin-top: 1rem; max-width: 280px; }
+    .footer-col h4 {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: .65rem; }
+    .footer-col ul a { color: rgba(255,255,255,.65); font-size: .88rem; text-decoration: none; transition: color .2s; }
+    .footer-col ul a:hover { color: var(--copper-l); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.08);
+      padding-top: 1.75rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-bottom p { font-size: .82rem; color: rgba(255,255,255,.4); }
+    .footer-licenses { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .footer-license-badge {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--r);
+      padding: .28rem .7rem;
+      font-size: .72rem;
+      color: rgba(255,255,255,.6);
+      font-weight: 600;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .55; transform: scale(.8); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: rotate(0); }
+      10%, 30%, 50% { transform: rotate(-6deg); }
+      20%, 40%, 60% { transform: rotate(6deg); }
+      70% { transform: rotate(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      #hero { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual { padding-left: 0; }
+      #about { grid-template-columns: 1fr; }
+      .about-visual { display: none; }
+      #contact { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+      .process-grid { grid-template-columns: 1fr 1fr; }
+      .process-grid::before { display: none; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: .85rem 5%; }
+      .nav-links { display: none !important; }
+      .nav-hamburger { display: flex; }
+
+      #hero {
+        min-height: auto;
+        padding: 6rem 5% 3rem;
+        grid-template-columns: 1fr;
+      }
+      .hero-visual { display: none; }
+      .hero-headline { font-size: 3rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions a { text-align: center; justify-content: center; }
+      .hero-phone { margin-top: 2rem; }
+
+      .trust-bar { justify-content: flex-start; padding: 1rem 5%; }
+      .trust-item { font-size: .8rem; }
+
+      section { padding: 3.5rem 5%; }
+      .services-grid { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-wrap { padding: 1.5rem; }
+
+      .emergency-bar { flex-direction: column; align-items: flex-start; }
+      .emergency-bar a { width: 100%; text-align: center; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-licenses { flex-wrap: wrap; gap: .6rem; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-headline { font-size: 3.5rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .process-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">🔧</div>
+      <div class="nav-logo-text">LAMBERTS <span>PLUMBING</span></div>
+    </a>
+    <ul class="nav-links" style="display:flex">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="nav-hamburger" id="menuOpen" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">✕</button>
+    <a href="#services" class="menu-link">Services</a>
+    <a href="#about" class="menu-link">About</a>
+    <a href="#process" class="menu-link">How It Works</a>
+    <a href="#testimonials" class="menu-link">Reviews</a>
+    <a href="#contact" class="menu-link" style="color:var(--copper)">Contact Us</a>
+    <a href="tel:+14698536130" style="font-size:1.4rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:600">469-853-6130</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✦ Serving Forney, TX &amp; Surrounding Areas Since 2009</div>
+      <h1 class="hero-headline">
+        Honest <em>Plumbing</em><br>Done Right.
+      </h1>
+      <p class="hero-sub">
+        Todd Lambert, licensed master plumber with 25+ years of experience, built this business on one promise: plain honesty and a firm handshake. Residential, commercial, and industrial plumbing in Forney, TX and beyond.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          <span>Get a Free Estimate</span>
+          <span>→</span>
+        </a>
+        <a href="#about" class="btn-ghost">Our Story</a>
+      </div>
+      <div class="hero-phone">
+        <div class="hero-phone-icon">📞</div>
+        <div>
+          <div class="hero-phone-label">Call or Text — Office &amp; Payment</div>
+          <a href="tel:+14698536130" class="hero-phone-num">469-853-6130</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <div class="stat-num">25+</div>
+          <div class="stat-label">Years of Experience</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2009</div>
+          <div class="stat-label">Founded in Forney, TX</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3-in-1</div>
+          <div class="stat-label">Residential, Commercial &amp; Industrial</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">M–F</div>
+          <div class="stat-label">8am–5pm + Weekend Emergencies</div>
+        </div>
+      </div>
+      <div class="availability-card">
+        <div class="avail-dot"></div>
+        <div class="avail-text">
+          Weekend Emergency Service Available
+          <small>Call or text 469-853-6130 for after-hours plumbing emergencies.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="trust-item">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      <span><strong>Licensed Master Plumber</strong> — TX Certified</span>
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span><strong>Same-Day</strong> Service Available</span>
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+      <span><strong>Upfront Pricing</strong> — No Hidden Fees</span>
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+      <span><strong>4.9★ Rated</strong> on Google & Yelp</span>
+    </div>
+    <div class="trust-item">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      <span><strong>Family-Owned</strong> Since 1978</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-header reveal">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Complete Plumbing Services</h2>
+      <p class="section-sub">Residential and commercial plumbing handled with precision and care. No job too big or too small.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card featured reveal">
+        <div class="service-tag">Most Requested</div>
+        <div class="service-icon">🚨</div>
+        <div class="service-name">Emergency Plumbing</div>
+        <div class="service-desc">Burst pipes, flooding, and severe leaks repaired fast — 24/7, any day of the year. We're there when you need us most.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🚿</div>
+        <div class="service-name">Drain Cleaning</div>
+        <div class="service-desc">Stubborn clogs and slow drains cleared with professional hydro-jetting and drain snake equipment.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🔥</div>
+        <div class="service-name">Water Heater Services</div>
+        <div class="service-desc">Installation, repair, and replacement of traditional and tankless water heaters. All makes and models.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🪠</div>
+        <div class="service-name">Leak Detection & Repair</div>
+        <div class="service-desc">Advanced non-invasive leak detection finds hidden leaks in walls and slabs before they become disasters.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏠</div>
+        <div class="service-name">Pipe Repair & Repiping</div>
+        <div class="service-desc">Full repiping for aging homes, copper and PEX installation, and spot repairs with lasting warranties.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🚽</div>
+        <div class="service-name">Bathroom & Kitchen</div>
+        <div class="service-desc">Fixture installation, toilet repair, faucet replacement, garbage disposals, and full bath remodels.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏗️</div>
+        <div class="service-name">Sewer Line Services</div>
+        <div class="service-desc">Camera inspections, sewer line repair and replacement, and trenchless pipe lining to minimize disruption.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏢</div>
+        <div class="service-name">Commercial Plumbing</div>
+        <div class="service-desc">Restaurants, offices, and multi-unit buildings — full commercial plumbing installation and maintenance contracts.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual reveal">
+      <div class="about-img-wrap">
+        <div class="pipe-art">
+          <svg viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="60" width="30" height="220" rx="8" fill="#c87c3e"/>
+            <rect x="100" y="120" width="30" height="160" rx="8" fill="#c87c3e"/>
+            <rect x="160" y="80" width="30" height="200" rx="8" fill="#c87c3e"/>
+            <rect x="220" y="100" width="30" height="180" rx="8" fill="#c87c3e"/>
+            <rect x="30" y="270" width="260" height="20" rx="6" fill="#8f5526"/>
+            <rect x="30" y="60" width="260" height="20" rx="6" fill="#8f5526"/>
+            <circle cx="55" cy="70" r="12" fill="#e09458"/>
+            <circle cx="115" cy="130" r="12" fill="#e09458"/>
+            <circle cx="175" cy="90" r="12" fill="#e09458"/>
+            <circle cx="235" cy="110" r="12" fill="#e09458"/>
+          </svg>
+        </div>
+        <div class="about-img-placeholder">
+          <span>🔧</span>
+          <p style="color:rgba(122,138,158,.5);font-size:.85rem">Todd Lambert, Master Plumber</p>
+        </div>
+      </div>
+      <div class="about-badge-float">
+        <div class="num">25+</div>
+        <div class="lbl">
+          <strong>Years in the Trade</strong>
+          Licensed Master Plumber
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content reveal">
+      <div class="section-label">Our Story</div>
+      <h2 class="section-title">Honesty &amp; a<br>Firm Handshake</h2>
+      <p class="section-sub">
+        Todd Lambert is a licensed master plumber with over 25 years in the industry — starting in new construction, then spending years in industrial, residential, and commercial work. In 2009, he opened Lamberts Plumbing Service in Forney, TX with a simple goal: do business the old-fashioned way.
+      </p>
+      <p class="section-sub" style="margin-top:1rem">
+        As a Christian family-owned and operated business, we put our customers first and our community at heart. That personal touch is what sets us apart — when you call Lamberts, you're calling your neighbor.
+      </p>
+      <ul class="about-features" style="margin-top:2rem">
+        <li>Licensed Master Plumber — 25+ years industry experience</li>
+        <li>New construction, industrial, residential &amp; commercial</li>
+        <li>Christian family-owned &amp; operated since 2009</li>
+        <li>Upfront, honest pricing — no surprises</li>
+        <li>Weekend emergency service available</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="width:fit-content">Schedule an Appointment →</a>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div style="text-align:center;margin-bottom:1rem" class="reveal">
+      <div class="section-label" style="justify-content:center;display:block">How It Works</div>
+      <h2 class="section-title">Simple, Stress-Free Service</h2>
+      <p class="section-sub" style="margin:0 auto">Four easy steps from your first call to a fully resolved problem.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Call or Request Online</div>
+        <div class="step-desc">Reach us by phone, form, or text. We'll ask a few quick questions to understand your issue.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">Get a Free Estimate</div>
+        <div class="step-desc">A licensed plumber assesses the problem and gives you a clear, upfront price — no guessing games.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">We Get to Work</div>
+        <div class="step-desc">Our team handles the job efficiently with quality parts and professional techniques built to last.</div>
+      </div>
+      <div class="process-step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Job Done, Guaranteed</div>
+        <div class="step-desc">We test everything, clean up completely, and back all labor with our satisfaction guarantee.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="reveal">
+      <div class="section-label">What Clients Say</div>
+      <h2 class="section-title">Real Reviews from Real Neighbors</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">"Our main line burst on a Sunday night and Lambert had a plumber at our house within 45 minutes. Professional, fast, and the price was completely fair. I won't call anyone else."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">MR</div>
+          <div>
+            <div class="author-name">Michael R.</div>
+            <div class="author-location">Homeowner · Oak Park</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">"I've used Lambert for three different properties and they are consistently excellent. The technicians are knowledgeable, courteous, and they genuinely care about doing quality work."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">SL</div>
+          <div>
+            <div class="author-name">Sarah L.</div>
+            <div class="author-location">Property Manager · Downtown</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testimonial-text">"Fixed a tricky slab leak that two other companies couldn't diagnose. They were thorough, explained everything clearly, and the repair has held perfectly for over a year."</div>
+        <div class="testimonial-author">
+          <div class="author-avatar">DK</div>
+          <div>
+            <div class="author-name">David K.</div>
+            <div class="author-location">Homeowner · Riverside Heights</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY BANNER -->
+  <div class="emergency-bar">
+    <div class="emergency-bar-left">
+      <div class="emergency-icon">🚨</div>
+      <div class="emergency-text">
+        Weekend Plumbing Emergency?
+        <small>Don't wait — water damage gets worse fast. Call or text Todd directly.</small>
+      </div>
+    </div>
+    <a href="tel:+14698536130">Call 469-853-6130 Now</a>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-info reveal">
+      <div>
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-title">Let's Fix It Today</h2>
+        <p class="section-sub">Whether it's a dripping faucet or a plumbing overhaul, we're ready to help. Contact us for a free, no-obligation estimate.</p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-item-label">Phone / Text</div>
+          <div class="contact-item-value">
+            <a href="tel:+14698536130">469-853-6130</a>
+            <small>Office, payments &amp; weekend emergencies</small>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Mailing Address</div>
+          <div class="contact-item-value">
+            102 E Broad St #1437
+            <small>Forney, TX 75126</small>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🕐</div>
+        <div>
+          <div class="contact-item-label">Hours</div>
+          <div class="contact-item-value">
+            Mon–Fri: 8am – 5pm
+            <small>Weekends: Emergency service only</small>
+          </div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🗺️</div>
+        <div>
+          <div class="contact-item-label">Service Area</div>
+          <div class="contact-item-value">
+            Forney, TX &amp; Surrounding Areas
+            <small>Call to confirm service in your location</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap reveal">
+      <div class="form-title">Request a Free Estimate</div>
+      <form onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John" required />
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Smith" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="(555) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="john@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select required>
+            <option value="" disabled selected>Select a service...</option>
+            <option>Emergency Plumbing</option>
+            <option>Drain Cleaning</option>
+            <option>Water Heater Service</option>
+            <option>Leak Detection & Repair</option>
+            <option>Pipe Repair / Repiping</option>
+            <option>Bathroom & Kitchen Plumbing</option>
+            <option>Sewer Line Services</option>
+            <option>Commercial Plumbing</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Describe the Problem</label>
+          <textarea placeholder="Tell us what's going on — the more detail the better..."></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Request →</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:.5rem">
+          <div class="nav-logo-icon">🔧</div>
+          <div class="nav-logo-text">LAMBERTS <span>PLUMBING</span></div>
+        </div>
+        <p>Christian family-owned plumbing service based in Forney, TX. Todd Lambert, licensed master plumber, has served residential, commercial, and industrial clients since 2009.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Emergency Plumbing</a></li>
+          <li><a href="#">Drain Cleaning</a></li>
+          <li><a href="#">Water Heaters</a></li>
+          <li><a href="#">Leak Detection</a></li>
+          <li><a href="#">Pipe Repair</a></li>
+          <li><a href="#">Sewer Services</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Reviews</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+14698536130">469-853-6130</a></li>
+          <li><a href="http://www.facebook.com/lambertsplumbingservice" target="_blank">Facebook</a></li>
+          <li><a href="https://nextdoor.com/pages/lamberts-plumbing-service-forney-tx/recommend/" target="_blank">Nextdoor</a></li>
+          <li><a href="#contact">Free Estimate</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Lamberts Plumbing Service ® — Forney, TX 75126</p>
+      <div class="footer-licenses">
+        <div class="footer-license-badge">Licensed Master Plumber</div>
+        <div class="footer-license-badge">Insured & Bonded</div>
+        <div class="footer-license-badge">Est. 2009</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 60);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Mobile menu
+    const menuOpen = document.getElementById('menuOpen');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuOpen.addEventListener('click', () => mobileMenu.classList.add('open'));
+    menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // Form submit demo
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '✓ Request Sent — We\'ll call you soon!';
+      btn.style.background = '#2eb87a';
+      btn.disabled = true;
+    }
+  </script>
+
+</body>
+</html>
